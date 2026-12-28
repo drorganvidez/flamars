@@ -1,17 +1,8 @@
-build
-dist
-env
-htmlcov
-flamapy/metamodels
+/target
+skel_metamodel/target
+skel_metamodel/Cargo.lock
 
-*.pyc
-__pycache__
-.coverage
-tags
-
-venv
 .idea
-.DS_Store
-*.egg-info*
 .vscode*
-.swp
+.DS_Store
+*.swp

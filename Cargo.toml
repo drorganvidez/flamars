@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["skel_metamodel"]
+
+[workspace.package]
+version = "3.0.0-alpha.1"
+edition = "2024"
+license = "LGPL-3.0-or-later"
+repository = "https://github.com/drorganvidez/flamars"
+publish = false
+
+[workspace.dependencies]
+flamars-core = { path = "crates/flamars-core" }
+flamars-fm = { path = "crates/flamars-fm" }
+flamars-sat = { path = "crates/flamars-sat" }
+flamars-bdd = { path = "crates/flamars-bdd" }
+flamars-z3 = { path = "crates/flamars-z3" }
+
+[package]
+name = "flamars"
+description = "Automated analysis of feature models, rewritten in Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+flamars-core.workspace = true
+flamars-fm.workspace = true
+flamars-sat.workspace = true
+flamars-bdd.workspace = true
+flamars-z3.workspace = true
+
+[[bench]]
+name = "speed"
+harness = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"

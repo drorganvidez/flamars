@@ -1,12 +1,14 @@
-.ONESHELL:
+.PHONY: lint test run bench
 
 lint:
-	echo "To lint this project, make sure that you have installed the core" >&2;
-	ruff check .
-
-mypy:
-	echo "To lint this project, make sure that you have installed the core" >&2;
-	mypy -p flamapy
+	cargo fmt --all --check
+	cargo clippy --workspace --all-targets -- -D warnings
 
 test:
-	python -m pytest -sv
+	cargo test --workspace
+
+run:
+	cargo run --release
+
+bench:
+	cargo bench
